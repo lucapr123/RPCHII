@@ -128,8 +128,8 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 	private Direction xDirection = Direction.POSITIVE();
 	private Direction yDirection = Direction.POSITIVE();
 
-	private final double lowCartVel = 100;
-	private final double highCartVel = 200;
+	private final double lowCartVel = 150;
+	private final double highCartVel = 300;
 
 	private final double moveUpDownDistance = 30;
 
@@ -151,6 +151,14 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 		tool.move(motion.setCartVelocity(highCartVel));
 	}
 
+	final double backOff = 0.5;                 // mm
+	final double forwardStep = 1.5;             // mm
+	final double yawStep = Math.toRadians(2.0); // rad
+	final int maxYawTries = 200;
+	IMotionContainer mc = null;
+	Vector force = null;
+
+
 	@Override
 	public void run() {
 		robot = SunriseConnector.getRobot();
@@ -166,19 +174,9 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 
 		/** configure impedance control mode */
 		cicm = new CartesianImpedanceControlMode();
-		cicm.parametrize(CartDOF.TRANSL).setStiffness(2500);
+		cicm.parametrize(CartDOF.TRANSL).setStiffness(2000);
 		cicm.parametrize(CartDOF.ROT).setStiffness(300);
 
-		IMotionContainer mc = null;
-		Vector force = null;
-
-		/** for safety, move up */
-//		try {
-//			moveUp();
-//		} catch (Exception e) {
-//			SunriseConnector.goFront();
-//		}
-		// SunriseConnector.goFront();
 		/** move to start position in two steps: first to the position 5 cm above the start and then vertical */
 		Frame aboveWireloopStart = new Frame(Transformation.ofTranslation(0, 0, 50)
 				.compose(wireloopStart.getTransformationProvider().getTransformation()));
@@ -188,29 +186,65 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 
 		ForceCondition cond = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.X, 6);
 
-		ForceCondition max = ForceCondition.createNormalForceCondition(null, CoordinateAxis.X, 10);
-
 		while (true) {
 
 			mc = tool.move(
 					BasicMotions.linRel(5, 0, 0, robot.getRootFrame())
-							.setCartVelocity(300)
+							.setCartVelocity(lowCartVel)
 							.setMode(cicm)
 							.breakWhen(cond)
 			);
 
-				/** check if movement was aborted by break condition */
-				if (mc.hasFired(cond)) {
-					Frame condBroke = tool.findRobot().getCurrentCartesianPosition(toolFrame);
-					Frame auxiliary = new Frame(Transformation.ofTranslation(5, 5,0 )
-							.compose(condBroke.getTransformationProvider().getTransformation()));
+			if (mc.hasFired(cond)) {
+
+				// automatic direction
+				force = robot.getExternalForceTorque(toolFrame).getForce();
+
+				if (force.getY() > 0) {
+					yDirection.setNegative();
+				} else {
+					yDirection.setPositive();
+				}
+
+				// back of dude!
+				tool.move(
+						BasicMotions.linRel(-backOff, 0, 0, robot.getRootFrame())
+								.setCartVelocity(lowCartVel)
+								.setMode(cicm)
+				);
+
+				// some easy rotation
+				for (int i = 0; i < maxYawTries; i++) {
+
+					// rotate TCP around Z
 					tool.move(
-							BasicMotions.circ(condBroke,auxiliary)
-									.setCartVelocity(500)
+							BasicMotions.linRel(0, 0, 0,0, 0, yDirection.value() * yawStep, robot.getRootFrame())
+									.setCartVelocity(lowCartVel)
 									.setMode(cicm)
-									.breakWhen(max)
+					);
+
+					// try forward again
+					IMotionContainer tryMove = tool.move(
+							BasicMotions.linRel(forwardStep, 0, 0, robot.getRootFrame())
+									.setCartVelocity(lowCartVel)
+									.setMode(cicm)
+									.breakWhen(cond)
+					);
+
+					// if no collision
+					if (!tryMove.hasFired(cond)) {
+						break;
+					}
+
+					// if still collision: back off and remain in rotation loop
+					tool.move(
+							BasicMotions.linRel(-backOff, 0, 0, robot.getRootFrame()
+									)
+									.setCartVelocity(lowCartVel)
+									.setMode(cicm)
 					);
 				}
+			}
 		}
 	}
 }
