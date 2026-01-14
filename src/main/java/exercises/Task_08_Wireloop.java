@@ -1,5 +1,9 @@
 package exercises;
 
+import com.kuka.common.ThreadUtil;
+import com.kuka.roboticsAPI.conditionModel.ForceCondition;
+import com.kuka.roboticsAPI.geometricModel.math.CoordinateAxis;
+import com.kuka.roboticsAPI.motionModel.IMotionContainer;
 import robot.ExecutionController;
 import robot.SunriseConnector;
 import utility.DataHandler;
@@ -16,6 +20,7 @@ import com.kuka.roboticsAPI.geometricModel.math.Transformation;
 import com.kuka.roboticsAPI.motionModel.BasicMotions;
 import com.kuka.roboticsAPI.motionModel.RelativeLIN;
 import com.kuka.roboticsAPI.motionModel.controlModeModel.CartesianImpedanceControlMode;
+import com.kuka.roboticsAPI.geometricModel.math.Vector;
 
 public class Task_08_Wireloop extends RoboticsAPIApplication {
 
@@ -154,7 +159,7 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 		System.out.println("Starting " + this.getClass().getSimpleName());
 
 		/** load start position [perviously teached] and define starting direction */
-		wireloopStart = DataHandler.loadFrame("wireloop_start").setBetaRad(0).setGammaRad(Math.PI);
+		wireloopStart = DataHandler.loadFrame("F1").setBetaRad(0).setGammaRad(Math.PI);
 
 		// xDirection = Direction.NEGATIVE();
 		xDirection = Direction.POSITIVE();
@@ -164,24 +169,48 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 		cicm.parametrize(CartDOF.TRANSL).setStiffness(2500);
 		cicm.parametrize(CartDOF.ROT).setStiffness(300);
 
-		/** for safety, move up */
-		try {
-			moveUp();
-		} catch (Exception e) {
-			SunriseConnector.goFront();
-		}
+		IMotionContainer mc = null;
+		Vector force = null;
 
+		/** for safety, move up */
+//		try {
+//			moveUp();
+//		} catch (Exception e) {
+//			SunriseConnector.goFront();
+//		}
+		// SunriseConnector.goFront();
 		/** move to start position in two steps: first to the position 5 cm above the start and then vertical */
 		Frame aboveWireloopStart = new Frame(Transformation.ofTranslation(0, 0, 50)
 				.compose(wireloopStart.getTransformationProvider().getTransformation()));
 		tool.moveAsync((BasicMotions.ptp(aboveWireloopStart).setJointVelocityRel(0.6).setBlendingCart(10)));
 		tool.move(BasicMotions.lin(wireloopStart).setCartVelocity(150));
 
-		/** insert code to move along the course here */
+
+		ForceCondition cond = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.X, 6);
+
+		ForceCondition max = ForceCondition.createNormalForceCondition(null, CoordinateAxis.X, 10);
+
 		while (true) {
 
-			break;
-		}
+			mc = tool.move(
+					BasicMotions.linRel(5, 0, 0, robot.getRootFrame())
+							.setCartVelocity(300)
+							.setMode(cicm)
+							.breakWhen(cond)
+			);
 
+				/** check if movement was aborted by break condition */
+				if (mc.hasFired(cond)) {
+					Frame condBroke = tool.findRobot().getCurrentCartesianPosition(toolFrame);
+					Frame auxiliary = new Frame(Transformation.ofTranslation(5, 5,0 )
+							.compose(condBroke.getTransformationProvider().getTransformation()));
+					tool.move(
+							BasicMotions.circ(condBroke,auxiliary)
+									.setCartVelocity(500)
+									.setMode(cicm)
+									.breakWhen(max)
+					);
+				}
+		}
 	}
 }
