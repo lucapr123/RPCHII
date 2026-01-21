@@ -40,10 +40,10 @@ public class Task_01_TeachIn extends RoboticsAPIApplication {
 		System.out.println("Starting " + this.getClass().getSimpleName());
 
 		// move to a crane position
-		SunriseConnector.goFront();
+
 
 		// start gravity compensation
-		SunriseConnector.gravCompImpedanceLoop();
+
 		
 		/** wait until movements are finished [if there are async movements] */
 		ExecutionController.waitForAllMotionsFinished();

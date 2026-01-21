@@ -91,7 +91,7 @@ public class Task_02_BasicMotions extends RoboticsAPIApplication {
 		// System.out.println("Moving to front");
 		// SunriseConnector.goFront();
 		// System.out.println("Moving LINREL +x in tool frame");
-		// tool.move(BasicMotions.linRel(50, 0, 0));
+		 tool.move(BasicMotions.linRel(1, 0, 0));
 
 		/** create a motion batch movement */
 		// Vector<RobotMotion<?>> motionVector = new Vector<RobotMotion<?>>();

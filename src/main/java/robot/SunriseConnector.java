@@ -63,7 +63,11 @@ public class SunriseConnector {
     public static void initialize(RoboticsAPIApplication app) {
         instance = new SunriseConnector(app);
 
-        controlGui = new ControlGUI();
+        if (!java.awt.GraphicsEnvironment.isHeadless()) {
+            controlGui = new ControlGUI();
+        } else {
+            System.out.println("[CONTROL] Headless mode detected, skipping control GUI.");
+        }
     }
 
     public static void initializeAndRun(RoboticsAPIApplication app) throws Exception {
@@ -76,6 +80,10 @@ public class SunriseConnector {
      * Creates a GUI that displays joint torques, tcp torques / forces and the tcp position
      */
     public static void createInfoGui() {
+        if (java.awt.GraphicsEnvironment.isHeadless()) {
+            System.out.println("[INFO] Headless mode detected, skipping info GUI.");
+            return;
+        }
         if (infoGui == null) {
             infoGui = new InfoGUI();
         }
@@ -144,20 +152,40 @@ public class SunriseConnector {
         return getInstance().robot.getCurrentCartesianPosition(getInstance().tool.getDefaultMotionFrame());
     }
 
+    public static boolean SIMULATION = true;
+
     private SunriseConnector(RoboticsAPIApplication app) {
         this.app = app;
-        // this.cabinet = (SunriseController) app.getController("KUKA_Sunrise_Cabinet_1");
-        this.cabinet = (SunriseController) app.getContext().getDefaultController();
-        // this.robot = (LBR) app.getRobot(cabinet, "LBR_iiwa_14_R820_1");
-        robot = (LBR) app.getContext().getDeviceFromType(LBR.class);
+        if (SIMULATION) {
+            System.out.println("!!! RUNNING IN SIMULATION MODE !!!");
+            com.kuka.roboticsAPI.RoboticsAPIContext context = (app != null) ? app.getContext() : com.kuka.roboticsAPI.RoboticsAPIContext.create();
+            this.robot = new SimulatedLBR(context);
+            this.tool = new SimulatedTool();
+            this.tool.attachTo(this.robot.getFlange());
+            this.tool.setDefaultMotionFrame(this.tool.addChildFrame("TCP"));
+            
+            // Initialize simulator with the correct frame hierarchy (relative to World)
+            WireloopSimulator.getInstance().setSimulatedRobot((SimulatedLBR) this.robot);
+            Frame startFrame = new Frame(com.kuka.roboticsAPI.geometricModel.World.Current.getRootFrame(), 
+                    622.0, -132.0, -130.0, Math.PI, 0, Math.PI);
+            WireloopSimulator.getInstance().setCurrentFrame(startFrame);
+            WireloopSimulator.getInstance().startVisualization();
+        } else {
+            // this.cabinet = (SunriseController) app.getController("KUKA_Sunrise_Cabinet_1");
+            this.cabinet = (SunriseController) app.getContext().getDefaultController();
+            // this.robot = (LBR) app.getRobot(cabinet, "LBR_iiwa_14_R820_1");
+            robot = (LBR) app.getContext().getDeviceFromType(LBR.class);
 
-        // tool = app.getApplicationData().createFromTemplate("NO_TOOL");
-        tool = app.getApplicationData().createFromTemplate("EXERCISE_TOOL");
-        tool.attachTo(robot.getFlange());
-        tool.setDefaultMotionFrame(tool.getFrame("/TCP"));
+            // tool = app.getApplicationData().createFromTemplate("NO_TOOL");
+            tool = app.getApplicationData().createFromTemplate("EXERCISE_TOOL");
+            tool.attachTo(robot.getFlange());
+            tool.setDefaultMotionFrame(tool.getFrame("/TCP"));
+        }
 
         // increase timeout for joint brakes for position control...
-        ParameterConfiguration.Current.addParameter("JntStateSpaceCtrl@LBR_iiwa_7_R800_1", "MAINTAINTIMEOUT", 30.0);
+        if (!SIMULATION) {
+            ParameterConfiguration.Current.addParameter("JntStateSpaceCtrl@LBR_iiwa_7_R800_1", "MAINTAINTIMEOUT", 30.0);
+        }
     }
 
     /**

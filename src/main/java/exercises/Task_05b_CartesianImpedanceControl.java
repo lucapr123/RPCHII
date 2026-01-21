@@ -54,8 +54,8 @@ public class Task_05b_CartesianImpedanceControl extends RoboticsAPIApplication {
 		CartesianImpedanceControlMode cartImpMode = new CartesianImpedanceControlMode();
 
 		/** --- parameter settings --- */
-		cartImpMode.parametrize(CartDOF.TRANSL).setStiffness(1500);
-		cartImpMode.parametrize(CartDOF.TRANSL).setDamping(0.7);
+		cartImpMode.parametrize(CartDOF.TRANSL).setStiffness(3000);
+		cartImpMode.parametrize(CartDOF.TRANSL).setDamping(0.8);
 
 		cartImpMode.parametrize(CartDOF.Z).setStiffness(200);
 
@@ -63,14 +63,14 @@ public class Task_05b_CartesianImpedanceControl extends RoboticsAPIApplication {
 		cartImpMode.parametrize(CartDOF.ROT).setDamping(0.7);
 
 		cartImpMode.setNullSpaceDamping(0.3);
-		cartImpMode.setNullSpaceStiffness(5);
+		cartImpMode.setNullSpaceStiffness(1);
 		/** -------------------------- */
 
 		/** change the reference frame (tool, world, ...) */
-		cartImpMode.setReferenceSystem(robot.getRootFrame());
+		// cartImpMode.setReferenceSystem(robot.getRootFrame());
 
 		/** define a maximum force/torque applied by the controller */
-		// cartImpMode.setMaxControlForce(30, 30, 30, 10, 10, 10, false);
+		cartImpMode.setMaxControlForce(50, 50, 50, 10, 10, 10, false);
 
 		/** start first movement */
 		IMotionContainer activeMove = tool.moveAsync(BasicMotions.lin(currentFrame).setMode(cartImpMode));

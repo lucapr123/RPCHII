@@ -4,6 +4,7 @@ import com.kuka.common.ThreadUtil;
 import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
 import com.kuka.roboticsAPI.conditionModel.ForceCondition;
+import com.kuka.roboticsAPI.conditionModel.ICondition;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.CartDOF;
 import com.kuka.roboticsAPI.geometricModel.Frame;
@@ -60,6 +61,9 @@ public class Task_06_BreakConditions extends RoboticsAPIApplication {
 		// create and configure CartesianImpedanceControlMode
 		CartesianImpedanceControlMode cartImpMode = new CartesianImpedanceControlMode();
 
+//		cartImpMode.parametrize(CartDOF.ALL).setStiffness(2700);
+//		cartImpMode.parametrize(CartDOF.ALL).setDamping(0.8);
+
 		cartImpMode.parametrize(CartDOF.X).setStiffness(2500);
 		cartImpMode.parametrize(CartDOF.X).setDamping(0.9);
 
@@ -70,13 +74,19 @@ public class Task_06_BreakConditions extends RoboticsAPIApplication {
 		cartImpMode.parametrize(CartDOF.Z).setDamping(0.9);
 
 		cartImpMode.setNullSpaceDamping(0.3);
-		cartImpMode.setNullSpaceStiffness(0);
+		cartImpMode.setNullSpaceStiffness(1);
 
-		/** break condition which stops at 10% of a joints maximum torque */
-		// ICondition cond = SunriseConnector.createJointTorqueCondition(0.1);
+		/** break condition which stops at 20% of a joints maximum torque */
+		// ICondition cond = SunriseConnector.createJointTorqueCondition(0.01);
 
-		/** create a break condition for the y axis */
-		ForceCondition cond = ForceCondition.createNormalForceCondition(null, CoordinateAxis.Y, 10);
+		/** create a break condition for the x axis */
+		ForceCondition cond = ForceCondition.createNormalForceCondition(null, CoordinateAxis.Y, 2);
+
+		/** create a break condition for the x axis */
+		// ForceCondition cond = ForceCondition.createNormalForceCondition(null, CoordinateAxis.Y, 10);
+
+		/** create a break condition for the x axis */
+		// ForceCondition cond = ForceCondition.createNormalForceCondition(null, CoordinateAxis.Z, 10);
 
 		IMotionContainer mc = null;
 		Vector force = null;

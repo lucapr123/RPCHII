@@ -17,8 +17,10 @@ public class ExecutionController {
 	}
 
 	private ExecutionController() {
-		cabinet = SunriseConnector.getCabinet();
-		sunExecService = cabinet.getExecutionService();
+		if (!SunriseConnector.SIMULATION) {
+			cabinet = SunriseConnector.getCabinet();
+			sunExecService = cabinet.getExecutionService();
+		}
 	}
 
 	/**
@@ -76,6 +78,7 @@ public class ExecutionController {
 	}
 
 	public static void waitForAllMotionsFinished() {
+		if (SunriseConnector.SIMULATION) return;
 		SunriseExecutionService sunExecService = (SunriseExecutionService) SunriseConnector.getCabinet()
 				.getExecutionService();
 		while (sunExecService.getActiveContainerCount() > 0)
