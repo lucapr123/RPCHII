@@ -1,0 +1,587 @@
+!!! RUNNING IN SIMULATION MODE !!!
+[SIM] Headless mode detected, skipping visualization.
+[CONTROL] Headless mode detected, skipping control GUI.
+[INFO] Headless mode detected, skipping info GUI.
+Starting Task_08_Wireloop
+Reading from file 'data/frames/F1.frm'
+[SIM] Executing CartesianPTP to ' [X=622.00 Y=-132.00 Z=-80.00 A=3.11 B=0.00 C=-3.14]', [ vel=0.60 blendCart=10.00 ]
+[SIM] Executing LIN to ' [X=622.00 Y=-132.00 Z=-130.00 A=3.11 B=0.00 C=-3.14]' 
+[LOG] Pos: X=622,0 Y=-132,0 Z=-130,0 A=3,107 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM-PROGRESS] Pos: (628,0, -132,2), Hit: YES, Force: [8,0; 10,0]
+Collision detected! Force: [8,0; 10,0; 0,0]
+Hit on RIGHT side -> Turning RIGHT (Negative yDirection)
+[SIM] Executing Relative LIN ([X=0.50 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM] Executing Relative LIN ([X=0.00 Y=0.00 Z=0.00 A=-0.10 B=0.00 C=0.00])
+[LOG] Pos: X=627,5 Y=-132,2 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #1 recorded at (633,5, -131,8, -130,0)
+[LOG] Pos: X=633,5 Y=-131,8 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=639,5 Y=-131,4 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #2 recorded at (645,5, -130,9, -130,0)
+[LOG] Pos: X=645,5 Y=-130,9 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=651,4 Y=-130,5 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #3 recorded at (657,4, -130,1, -130,0)
+[LOG] Pos: X=657,4 Y=-130,1 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=663,4 Y=-129,7 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #4 recorded at (669,4, -129,3, -130,0)
+[LOG] Pos: X=669,4 Y=-129,3 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=675,4 Y=-128,8 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #5 recorded at (681,4, -128,4, -130,0)
+[LOG] Pos: X=681,4 Y=-128,4 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=687,4 Y=-128,0 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #6 recorded at (693,3, -127,6, -130,0)
+[LOG] Pos: X=693,3 Y=-127,6 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=699,3 Y=-127,2 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #7 recorded at (705,3, -126,8, -130,0)
+[LOG] Pos: X=705,3 Y=-126,8 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=711,3 Y=-126,3 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #8 recorded at (717,3, -125,9, -130,0)
+[LOG] Pos: X=717,3 Y=-125,9 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=723,3 Y=-125,5 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #9 recorded at (729,2, -125,1, -130,0)
+[LOG] Pos: X=729,2 Y=-125,1 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=735,2 Y=-124,7 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #10 recorded at (741,2, -124,2, -130,0)
+[LOG] Pos: X=741,2 Y=-124,2 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=747,2 Y=-123,8 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #11 recorded at (753,2, -123,4, -130,0)
+[LOG] Pos: X=753,2 Y=-123,4 Z=-130,0 A=-3,072 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM-PROGRESS] Pos: (759,2, -123,0), Hit: YES, Force: [8,0; 10,0]
+Collision detected! Force: [8,0; 10,0; 0,0]
+Hit on RIGHT side -> Turning RIGHT (Negative yDirection)
+[SIM] Executing Relative LIN ([X=0.50 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM] Executing Relative LIN ([X=0.00 Y=0.00 Z=0.00 A=-0.10 B=0.00 C=0.00])
+[LOG] Pos: X=758,7 Y=-123,0 Z=-130,0 A=-2,967 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM-PROGRESS] Pos: (764,6, -122,0), Hit: YES, Force: [8,0; 10,0]
+Collision detected! Force: [8,0; 10,0; 0,0]
+Hit on RIGHT side -> Turning RIGHT (Negative yDirection)
+[SIM] Executing Relative LIN ([X=0.50 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM] Executing Relative LIN ([X=0.00 Y=0.00 Z=0.00 A=-0.10 B=0.00 C=0.00])
+[RECORD] Safe Frame #12 recorded at (764,1, -122,1, -130,0)
+[LOG] Pos: X=764,1 Y=-122,1 Z=-130,0 A=-2,862 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM-PROGRESS] Pos: (769,9, -120,4), Hit: YES, Force: [8,0; 10,0]
+Collision detected! Force: [8,0; 10,0; 0,0]
+Hit on RIGHT side -> Turning RIGHT (Negative yDirection)
+[SIM] Executing Relative LIN ([X=0.50 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM] Executing Relative LIN ([X=0.00 Y=0.00 Z=0.00 A=-0.10 B=0.00 C=0.00])
+[LOG] Pos: X=769,4 Y=-120,5 Z=-130,0 A=-2,758 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM-PROGRESS] Pos: (774,9, -118,3), Hit: YES, Force: [8,0; 10,0]
+Collision detected! Force: [8,0; 10,0; 0,0]
+Hit on RIGHT side -> Turning RIGHT (Negative yDirection)
+[SIM] Executing Relative LIN ([X=0.50 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[SIM] Executing Relative LIN ([X=0.00 Y=0.00 Z=0.00 A=-0.10 B=0.00 C=0.00])
+[LOG] Pos: X=774,5 Y=-118,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #13 recorded at (779,8, -115,7, -130,0)
+[LOG] Pos: X=779,8 Y=-115,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=785,1 Y=-112,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #14 recorded at (790,4, -110,0, -130,0)
+[LOG] Pos: X=790,4 Y=-110,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=795,7 Y=-107,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #15 recorded at (801,0, -104,4, -130,0)
+[LOG] Pos: X=801,0 Y=-104,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=806,3 Y=-101,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #16 recorded at (811,6, -98,8, -130,0)
+[LOG] Pos: X=811,6 Y=-98,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=816,9 Y=-96,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #17 recorded at (822,2, -93,1, -130,0)
+[LOG] Pos: X=822,2 Y=-93,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=827,5 Y=-90,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #18 recorded at (832,8, -87,5, -130,0)
+[LOG] Pos: X=832,8 Y=-87,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=838,1 Y=-84,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #19 recorded at (843,3, -81,9, -130,0)
+[LOG] Pos: X=843,3 Y=-81,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=848,6 Y=-79,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #20 recorded at (853,9, -76,2, -130,0)
+[LOG] Pos: X=853,9 Y=-76,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=859,2 Y=-73,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #21 recorded at (864,5, -70,6, -130,0)
+[LOG] Pos: X=864,5 Y=-70,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=869,8 Y=-67,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #22 recorded at (875,1, -65,0, -130,0)
+[LOG] Pos: X=875,1 Y=-65,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=880,4 Y=-62,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #23 recorded at (885,7, -59,3, -130,0)
+[LOG] Pos: X=885,7 Y=-59,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=891,0 Y=-56,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #24 recorded at (896,3, -53,7, -130,0)
+[LOG] Pos: X=896,3 Y=-53,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=901,6 Y=-50,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #25 recorded at (906,9, -48,1, -130,0)
+[LOG] Pos: X=906,9 Y=-48,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=912,2 Y=-45,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #26 recorded at (917,5, -42,4, -130,0)
+[LOG] Pos: X=917,5 Y=-42,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=922,8 Y=-39,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #27 recorded at (928,1, -36,8, -130,0)
+[LOG] Pos: X=928,1 Y=-36,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=933,4 Y=-34,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #28 recorded at (938,7, -31,2, -130,0)
+[LOG] Pos: X=938,7 Y=-31,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=944,0 Y=-28,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #29 recorded at (949,3, -25,5, -130,0)
+[LOG] Pos: X=949,3 Y=-25,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=954,6 Y=-22,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #30 recorded at (959,9, -19,9, -130,0)
+[LOG] Pos: X=959,9 Y=-19,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=965,2 Y=-17,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #31 recorded at (970,5, -14,3, -130,0)
+[LOG] Pos: X=970,5 Y=-14,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=975,8 Y=-11,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #32 recorded at (981,1, -8,6, -130,0)
+[LOG] Pos: X=981,1 Y=-8,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=986,4 Y=-5,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #33 recorded at (991,7, -3,0, -130,0)
+[LOG] Pos: X=991,7 Y=-3,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=997,0 Y=-0,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #34 recorded at (1002,3, 2,6, -130,0)
+[LOG] Pos: X=1002,3 Y=2,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1007,6 Y=5,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #35 recorded at (1012,9, 8,3, -130,0)
+[LOG] Pos: X=1012,9 Y=8,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1018,2 Y=11,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #36 recorded at (1023,5, 13,9, -130,0)
+[LOG] Pos: X=1023,5 Y=13,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1028,8 Y=16,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #37 recorded at (1034,1, 19,5, -130,0)
+[LOG] Pos: X=1034,1 Y=19,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1039,4 Y=22,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #38 recorded at (1044,7, 25,2, -130,0)
+[LOG] Pos: X=1044,7 Y=25,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1050,0 Y=28,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #39 recorded at (1055,3, 30,8, -130,0)
+[LOG] Pos: X=1055,3 Y=30,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1060,6 Y=33,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #40 recorded at (1065,9, 36,4, -130,0)
+[LOG] Pos: X=1065,9 Y=36,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1071,1 Y=39,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #41 recorded at (1076,4, 42,1, -130,0)
+[LOG] Pos: X=1076,4 Y=42,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1081,7 Y=44,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #42 recorded at (1087,0, 47,7, -130,0)
+[LOG] Pos: X=1087,0 Y=47,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1092,3 Y=50,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #43 recorded at (1097,6, 53,3, -130,0)
+[LOG] Pos: X=1097,6 Y=53,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1102,9 Y=56,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #44 recorded at (1108,2, 59,0, -130,0)
+[LOG] Pos: X=1108,2 Y=59,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1113,5 Y=61,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #45 recorded at (1118,8, 64,6, -130,0)
+[LOG] Pos: X=1118,8 Y=64,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1124,1 Y=67,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #46 recorded at (1129,4, 70,2, -130,0)
+[LOG] Pos: X=1129,4 Y=70,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1134,7 Y=73,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #47 recorded at (1140,0, 75,9, -130,0)
+[LOG] Pos: X=1140,0 Y=75,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1145,3 Y=78,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #48 recorded at (1150,6, 81,5, -130,0)
+[LOG] Pos: X=1150,6 Y=81,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1155,9 Y=84,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #49 recorded at (1161,2, 87,1, -130,0)
+[LOG] Pos: X=1161,2 Y=87,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1166,5 Y=90,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #50 recorded at (1171,8, 92,8, -130,0)
+[LOG] Pos: X=1171,8 Y=92,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1177,1 Y=95,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #51 recorded at (1182,4, 98,4, -130,0)
+[LOG] Pos: X=1182,4 Y=98,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1187,7 Y=101,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #52 recorded at (1193,0, 104,0, -130,0)
+[LOG] Pos: X=1193,0 Y=104,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1198,3 Y=106,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #53 recorded at (1203,6, 109,7, -130,0)
+[LOG] Pos: X=1203,6 Y=109,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1208,9 Y=112,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #54 recorded at (1214,2, 115,3, -130,0)
+[LOG] Pos: X=1214,2 Y=115,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1219,5 Y=118,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #55 recorded at (1224,8, 120,9, -130,0)
+[LOG] Pos: X=1224,8 Y=120,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1230,1 Y=123,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #56 recorded at (1235,4, 126,6, -130,0)
+[LOG] Pos: X=1235,4 Y=126,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1240,7 Y=129,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #57 recorded at (1246,0, 132,2, -130,0)
+[LOG] Pos: X=1246,0 Y=132,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1251,3 Y=135,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #58 recorded at (1256,6, 137,8, -130,0)
+[LOG] Pos: X=1256,6 Y=137,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1261,9 Y=140,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #59 recorded at (1267,2, 143,5, -130,0)
+[LOG] Pos: X=1267,2 Y=143,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1272,5 Y=146,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #60 recorded at (1277,8, 149,1, -130,0)
+[LOG] Pos: X=1277,8 Y=149,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1283,1 Y=151,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #61 recorded at (1288,4, 154,7, -130,0)
+[LOG] Pos: X=1288,4 Y=154,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1293,7 Y=157,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #62 recorded at (1299,0, 160,4, -130,0)
+[LOG] Pos: X=1299,0 Y=160,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1304,2 Y=163,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #63 recorded at (1309,5, 166,0, -130,0)
+[LOG] Pos: X=1309,5 Y=166,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1314,8 Y=168,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #64 recorded at (1320,1, 171,6, -130,0)
+[LOG] Pos: X=1320,1 Y=171,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1325,4 Y=174,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #65 recorded at (1330,7, 177,3, -130,0)
+[LOG] Pos: X=1330,7 Y=177,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1336,0 Y=180,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #66 recorded at (1341,3, 182,9, -130,0)
+[LOG] Pos: X=1341,3 Y=182,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1346,6 Y=185,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #67 recorded at (1351,9, 188,5, -130,0)
+[LOG] Pos: X=1351,9 Y=188,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1357,2 Y=191,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #68 recorded at (1362,5, 194,2, -130,0)
+[LOG] Pos: X=1362,5 Y=194,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1367,8 Y=197,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #69 recorded at (1373,1, 199,8, -130,0)
+[LOG] Pos: X=1373,1 Y=199,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1378,4 Y=202,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #70 recorded at (1383,7, 205,4, -130,0)
+[LOG] Pos: X=1383,7 Y=205,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1389,0 Y=208,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #71 recorded at (1394,3, 211,1, -130,0)
+[LOG] Pos: X=1394,3 Y=211,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1399,6 Y=213,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #72 recorded at (1404,9, 216,7, -130,0)
+[LOG] Pos: X=1404,9 Y=216,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1410,2 Y=219,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #73 recorded at (1415,5, 222,3, -130,0)
+[LOG] Pos: X=1415,5 Y=222,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1420,8 Y=225,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #74 recorded at (1426,1, 228,0, -130,0)
+[LOG] Pos: X=1426,1 Y=228,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1431,4 Y=230,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #75 recorded at (1436,7, 233,6, -130,0)
+[LOG] Pos: X=1436,7 Y=233,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1442,0 Y=236,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #76 recorded at (1447,3, 239,2, -130,0)
+[LOG] Pos: X=1447,3 Y=239,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1452,6 Y=242,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #77 recorded at (1457,9, 244,9, -130,0)
+[LOG] Pos: X=1457,9 Y=244,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1463,2 Y=247,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #78 recorded at (1468,5, 250,5, -130,0)
+[LOG] Pos: X=1468,5 Y=250,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1473,8 Y=253,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #79 recorded at (1479,1, 256,2, -130,0)
+[LOG] Pos: X=1479,1 Y=256,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1484,4 Y=259,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #80 recorded at (1489,7, 261,8, -130,0)
+[LOG] Pos: X=1489,7 Y=261,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1495,0 Y=264,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #81 recorded at (1500,3, 267,4, -130,0)
+[LOG] Pos: X=1500,3 Y=267,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1505,6 Y=270,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #82 recorded at (1510,9, 273,1, -130,0)
+[LOG] Pos: X=1510,9 Y=273,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1516,2 Y=275,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #83 recorded at (1521,5, 278,7, -130,0)
+[LOG] Pos: X=1521,5 Y=278,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1526,8 Y=281,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #84 recorded at (1532,0, 284,3, -130,0)
+[LOG] Pos: X=1532,0 Y=284,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1537,3 Y=287,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #85 recorded at (1542,6, 290,0, -130,0)
+[LOG] Pos: X=1542,6 Y=290,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1547,9 Y=292,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #86 recorded at (1553,2, 295,6, -130,0)
+[LOG] Pos: X=1553,2 Y=295,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1558,5 Y=298,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #87 recorded at (1563,8, 301,2, -130,0)
+[LOG] Pos: X=1563,8 Y=301,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1569,1 Y=304,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #88 recorded at (1574,4, 306,9, -130,0)
+[LOG] Pos: X=1574,4 Y=306,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1579,7 Y=309,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #89 recorded at (1585,0, 312,5, -130,0)
+[LOG] Pos: X=1585,0 Y=312,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1590,3 Y=315,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #90 recorded at (1595,6, 318,1, -130,0)
+[LOG] Pos: X=1595,6 Y=318,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1600,9 Y=320,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #91 recorded at (1606,2, 323,8, -130,0)
+[LOG] Pos: X=1606,2 Y=323,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1611,5 Y=326,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #92 recorded at (1616,8, 329,4, -130,0)
+[LOG] Pos: X=1616,8 Y=329,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1622,1 Y=332,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #93 recorded at (1627,4, 335,0, -130,0)
+[LOG] Pos: X=1627,4 Y=335,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1632,7 Y=337,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #94 recorded at (1638,0, 340,7, -130,0)
+[LOG] Pos: X=1638,0 Y=340,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1643,3 Y=343,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #95 recorded at (1648,6, 346,3, -130,0)
+[LOG] Pos: X=1648,6 Y=346,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1653,9 Y=349,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #96 recorded at (1659,2, 351,9, -130,0)
+[LOG] Pos: X=1659,2 Y=351,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1664,5 Y=354,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #97 recorded at (1669,8, 357,6, -130,0)
+[LOG] Pos: X=1669,8 Y=357,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1675,1 Y=360,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #98 recorded at (1680,4, 363,2, -130,0)
+[LOG] Pos: X=1680,4 Y=363,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1685,7 Y=366,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #99 recorded at (1691,0, 368,8, -130,0)
+[LOG] Pos: X=1691,0 Y=368,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1696,3 Y=371,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #100 recorded at (1701,6, 374,5, -130,0)
+[LOG] Pos: X=1701,6 Y=374,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1706,9 Y=377,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #101 recorded at (1712,2, 380,1, -130,0)
+[LOG] Pos: X=1712,2 Y=380,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1717,5 Y=382,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #102 recorded at (1722,8, 385,7, -130,0)
+[LOG] Pos: X=1722,8 Y=385,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1728,1 Y=388,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #103 recorded at (1733,4, 391,4, -130,0)
+[LOG] Pos: X=1733,4 Y=391,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1738,7 Y=394,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #104 recorded at (1744,0, 397,0, -130,0)
+[LOG] Pos: X=1744,0 Y=397,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1749,3 Y=399,8 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #105 recorded at (1754,6, 402,6, -130,0)
+[LOG] Pos: X=1754,6 Y=402,6 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1759,8 Y=405,4 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #106 recorded at (1765,1, 408,3, -130,0)
+[LOG] Pos: X=1765,1 Y=408,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1770,4 Y=411,1 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #107 recorded at (1775,7, 413,9, -130,0)
+[LOG] Pos: X=1775,7 Y=413,9 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1781,0 Y=416,7 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #108 recorded at (1786,3, 419,5, -130,0)
+[LOG] Pos: X=1786,3 Y=419,5 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1791,6 Y=422,3 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #109 recorded at (1796,9, 425,2, -130,0)
+[LOG] Pos: X=1796,9 Y=425,2 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[LOG] Pos: X=1802,2 Y=428,0 Z=-130,0 A=-2,653 J7_pos=2,0 J7_torque=0,0
+[SIM] Executing Relative LIN ([X=-6.00 Y=0.00 Z=0.00 A=0.00 B=0.00 C=0.00])
+[RECORD] Safe Frame #110 recorded at (1807,5, 430,8, -130,0)
+[SIM] Saving 110 safe frames...
+[SIM] Safe frames saved to data/safe_frames.frm

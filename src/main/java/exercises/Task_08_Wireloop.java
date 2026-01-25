@@ -152,13 +152,23 @@ public class Task_08_Wireloop extends RoboticsAPIApplication {
 		tool.move(motion.setCartVelocity(highCartVel));
 	}
 
+	// SIMULATION
 	final double backOff = 0.5;                 // mm
-	final double forwardStep = 20.0;             // mm
-	final double yawStep = Math.toRadians(6.0); // rad
+	final double forwardStep = 25.0;             // mm
+	final double yawStep = Math.toRadians(7.0); // rad
 	final int maxYawTries = 200;
-	final double unwindingThreshold = 170;    // degrees
+	final double unwindingThreshold = 160;    // degrees
 	IMotionContainer mc = null;
 	Vector force = null;
+
+	// BACKUP
+//	final double backOff = 0.5;                 // mm
+//	final double forwardStep = 30.0;             // mm
+//	final double yawStep = Math.toRadians(6.0); // rad
+//	final int maxYawTries = 200;
+//	final double unwindingThreshold = 160;    // degrees
+//	IMotionContainer mc = null;
+//	Vector force = null;
 
 
 	@Override
