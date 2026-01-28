@@ -12,6 +12,10 @@ import com.kuka.roboticsAPI.motionModel.IMotionContainer;
 import com.kuka.roboticsAPI.motionModel.IMotionWithDestinationFrame;
 import com.kuka.roboticsAPI.motionModel.LIN;
 import com.kuka.roboticsAPI.motionModel.RelativeLIN;
+// --- NEU: Imports für MotionBatch ---
+import com.kuka.roboticsAPI.motionModel.MotionBatch;
+import com.kuka.roboticsAPI.motionModel.RobotMotion;
+// ------------------------------------
 import com.kuka.roboticsAPI.sensorModel.ForceSensorData;
 import com.kuka.roboticsAPI.geometricModel.math.Vector;
 
@@ -126,107 +130,6 @@ public class WireloopSimulator {
         wireLines.add(new Line2D.Double(x, y, nx, ny));
         return new double[]{nx, ny};
     }
-    /**
-     * Replaces the last straight segment endpoint so the corner can be rounded,
-     * inserts an arc, and returns updated (x,y,angle) at the end of the arc.
-     *
-     * @return double[]{newX, newY, newAngle}
-     */
-    private double[] addRoundedCornerAndAdvance(
-            double cornerX, double cornerY,
-            double incomingAngle,
-            double deltaAngle,
-            double radius,
-            int arcBaseSteps
-    ) {
-        // If no wireLines yet, nothing to shorten/round
-        if (wireLines.isEmpty()) {
-            double newAngle = incomingAngle + deltaAngle;
-            return new double[]{cornerX, cornerY, newAngle};
-        }
-
-        // Avoid tan(|delta|/2) issues for very small/large angles
-        double absDelta = Math.abs(deltaAngle);
-        if (absDelta < 1e-6) {
-            double newAngle = incomingAngle + deltaAngle;
-            return new double[]{cornerX, cornerY, newAngle};
-        }
-
-        // Distance from the corner along each straight to the tangency point
-        // d = R * tan(theta/2)
-        double d = radius * Math.tan(absDelta / 2.0);
-
-        // Unit vectors
-        double ux1 = Math.cos(incomingAngle);
-        double uy1 = Math.sin(incomingAngle);
-
-        double outgoingAngle = incomingAngle + deltaAngle;
-        double ux2 = Math.cos(outgoingAngle);
-        double uy2 = Math.sin(outgoingAngle);
-
-        // Shorten the PREVIOUS line: move its endpoint back by d along incoming direction
-        Line2D.Double last = wireLines.get(wireLines.size() - 1);
-        double lastX1 = last.x1, lastY1 = last.y1;
-
-        double tanInX = cornerX - d * ux1;
-        double tanInY = cornerY - d * uy1;
-
-        // Replace last segment with shortened one (same start, new end)
-        wireLines.set(wireLines.size() - 1, new Line2D.Double(lastX1, lastY1, tanInX, tanInY));
-
-        // Tangency point on outgoing segment
-        double tanOutX = cornerX + d * ux2;
-        double tanOutY = cornerY + d * uy2;
-
-        // Normal direction (left for CCW, right for CW)
-        double nx, ny;
-        if (deltaAngle > 0) {
-            // left normal of incoming direction
-            nx = -uy1;
-            ny = ux1;
-        } else {
-            // right normal
-            nx = uy1;
-            ny = -ux1;
-        }
-
-        // Center of the rounding arc
-        double cx = tanInX + radius * nx;
-        double cy = tanInY + radius * ny;
-
-        // Arc start/end angles around the center
-        double a0 = Math.atan2(tanInY - cy, tanInX - cx);
-        double a1 = Math.atan2(tanOutY - cy, tanOutX - cx);
-
-        // Ensure we sweep in the correct direction
-        double sweep = normalizeSweep(a0, a1, deltaAngle);
-
-        // Steps proportional to sweep
-        int steps = Math.max(6, (int) Math.ceil(arcBaseSteps * (Math.abs(sweep) / (Math.PI / 2.0))));
-
-        double prevX = tanInX;
-        double prevY = tanInY;
-
-        for (int i = 1; i <= steps; i++) {
-            double t = (double) i / steps;
-            double ai = a0 + t * sweep;
-            double px = cx + radius * Math.cos(ai);
-            double py = cy + radius * Math.sin(ai);
-            wireLines.add(new Line2D.Double(prevX, prevY, px, py));
-            prevX = px;
-            prevY = py;
-        }
-
-        // Return end of arc and updated heading
-        return new double[]{tanOutX, tanOutY, outgoingAngle};
-    }
-
-    private double addLine(double x, double y, double dx, double dy) {
-        double nx = x + dx;
-        double ny = y + dy;
-        wireLines.add(new Line2D.Double(x, y, nx, ny));
-        return nx;
-    }
 
     private double[] addArc(
             double x, double y,
@@ -317,7 +220,7 @@ public class WireloopSimulator {
             // Record every 10mm of distance
             if (safeFrames.isEmpty() || getDistance(safeFrames.get(safeFrames.size()-1), frame) > 10.0) {
                 safeFrames.add(frame.copy());
-                System.out.printf("[RECORD] Safe Frame #%d recorded at (%.1f, %.1f, %.1f)\n", safeFrames.size(), frame.getX(), frame.getY(), frame.getZ());
+                System.out.printf("[RECORD] Safe Frame #%d recorded at (%.1f, %.1f, %.1f, %.1f)\n", safeFrames.size(), frame.getX(), frame.getY(), frame.getZ(), Math.toDegrees(frame.getAlphaRad()));
             }
         }
 
@@ -360,6 +263,17 @@ public class WireloopSimulator {
                     t.getX(), t.getY(), t.getZ(),
                     t.getAlphaRad(), t.getBetaRad(), t.getGammaRad());
         }
+        // --- NEU: Handling für MotionBatch ---
+        else if (motion instanceof MotionBatch) {
+            MotionBatch mb = (MotionBatch) motion;
+            // Wir iterieren durch alle Bewegungen im Batch und führen sie rekursiv aus
+            for (RobotMotion<?> subMotion : mb.getMotions()) {
+                executeMotion(subMotion, breakCondition);
+            }
+            // Da die Bewegungen nun ausgeführt sind, geben wir direkt zurück
+            return new SimulatedMotionContainer(false, breakCondition);
+        }
+        // -------------------------------------
 
         // Simulate movement step by step to check for collisions
         int steps = 20;

@@ -5,6 +5,9 @@ import com.kuka.roboticsAPI.conditionModel.ForceCondition;
 import com.kuka.roboticsAPI.geometricModel.*;
 import com.kuka.roboticsAPI.geometricModel.math.CoordinateAxis;
 import com.kuka.roboticsAPI.motionModel.IMotionContainer;
+import com.kuka.roboticsAPI.motionModel.MotionBatch; // Wichtig für die Batch-Bewegung
+import com.kuka.roboticsAPI.motionModel.RobotMotion; // Wichtig für die Typisierung
+import com.kuka.roboticsAPI.motionModel.SPL;
 import robot.ExecutionController;
 import robot.SunriseConnector;
 import utility.DataHandler;
@@ -21,7 +24,17 @@ import com.kuka.roboticsAPI.motionModel.RelativeLIN;
 import com.kuka.roboticsAPI.motionModel.controlModeModel.CartesianImpedanceControlMode;
 import com.kuka.roboticsAPI.geometricModel.math.Vector;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
+
+	// Liste zum Speichern des Pfades
+	private List<Frame> recordedPath = new ArrayList<>();
+	// Schwellwert, ab wann ein Punkt als "neu" gespeichert wird (in mm)
+	private final double RECORD_DIST_THRESHOLD = 1.0;
+	// Schwellwert, wann der Loop als "geschlossen" gilt (in mm)
+	private final double LOOP_CLOSE_THRESHOLD = 20.0;
 
 	public Task_08_Wireloop_2(RoboticsAPIContext context) {
 		super(context);
@@ -52,13 +65,6 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 		System.exit(0);
 	}
 
-	/**
-	 * This class can be used to track the movement direction during the exploration. It can be set to POSITIVE and
-	 * NEGATIVE and be toggled between both. Using value() returns the 1 or -1, respectively.
-	 *
-	 * @author seid_da
-	 *
-	 */
 	public static class Direction {
 
 		public static final int POSITIVE = 1;
@@ -70,57 +76,30 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 			this.value = value;
 		}
 
-		/**
-		 * Create a new Direction instace with POSITIVE value.
-		 *
-		 * @return Direction instance with value() returning 1.
-		 */
 		public static Direction POSITIVE() {
 			return new Direction(POSITIVE);
 		}
 
-		/**
-		 * Create a new Direction instace with NEGATIVE value.
-		 *
-		 * @return Direction instance with value() returning -1.
-		 */
 		public static Direction NEGATIVE() {
 			return new Direction(NEGATIVE);
 		}
 
-		/**
-		 * Toggle the value of this Direction instance between 1 and -1.
-		 */
 		public void invert() {
 			this.value *= -1;
 		}
 
-		/**
-		 * Set the value of this Direction instance to 1.
-		 */
 		public void setPositive() {
 			this.value = 1;
 		}
 
-		/**
-		 * Set the value of this Direction instance to -1.
-		 */
 		public void setNegative() {
 			this.value = -1;
 		}
 
-		/**
-		 * Returns the current direction as an integer factor (1 or -1).
-		 *
-		 * @return Signed int representing the direction.
-		 */
 		public final int value() {
 			return value;
 		}
 
-		/**
-		 * Returns the String representation of the current direction.
-		 */
 		public String toString() {
 			return "" + value;
 		}
@@ -129,10 +108,10 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 	private Direction xDirection = Direction.POSITIVE();
 	private Direction yDirection = Direction.POSITIVE();
 
-	private final double lowCartVel = 300;
+	private final double lowCartVel = 200;
 	private final double highCartVel = 300;
 
-	private final double moveUpDownDistance = 30;
+	private final double moveUpDownDistance = 50;
 
 	private Frame wireloopStart = null;
 
@@ -142,24 +121,19 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 	Tool tool;
 	ObjectFrame toolFrame;
 
+	// MOVEMENT PARAMETERS
+	final double backOff = 0.5;                 // mm
+	final double forwardStep = 40.0;            // mm
+	final double yawStep = Math.toRadians(13); // rad
+	final double unwindingThreshold = 155;      // degrees
+	IMotionContainer mc = null;
+	Vector force = null;
+
+
 	private void moveUp() {
 		RelativeLIN motion = BasicMotions.linRel(0, 0, moveUpDownDistance, robot.getRootFrame());
 		tool.move(motion.setCartVelocity(highCartVel));
 	}
-
-	private void moveDown() {
-		RelativeLIN motion = BasicMotions.linRel(0, 0, -moveUpDownDistance, robot.getRootFrame());
-		tool.move(motion.setCartVelocity(highCartVel));
-	}
-
-	final double backOff = 0.5;                 // mm
-	final double forwardStep = 20.0;             // mm
-	final double yawStep = Math.toRadians(6.0); // rad
-	final int maxYawTries = 200;
-	final double unwindingThreshold = 140;    // degrees
-	IMotionContainer mc = null;
-	Vector force = null;
-
 
 	@Override
 	public void run() {
@@ -170,8 +144,12 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 
 		System.out.println("Starting " + this.getClass().getSimpleName());
 
-		/** load start position [perviously teached] and define starting direction */
+		/** load start position */
 		wireloopStart = DataHandler.loadFrame("F1");
+		if (wireloopStart == null) {
+			System.err.println("Start frame 'F1' not found using current position.");
+			wireloopStart = robot.getCurrentCartesianPosition(toolFrame);
+		}
 
 		xDirection = Direction.NEGATIVE();
 
@@ -180,120 +158,178 @@ public class Task_08_Wireloop_2 extends RoboticsAPIApplication {
 		cicm.parametrize(CartDOF.TRANSL).setStiffness(2000);
 		cicm.parametrize(CartDOF.ROT).setStiffness(300);
 
-		// SunriseConnector.goFront();
-
-		/** move to start position in two steps: first to the position 5 cm above the start and then vertical */
-		Frame aboveWireloopStart = new Frame(Transformation.ofTranslation(0, 0, 50)
+		// Anfahren der Startposition
+		Frame aboveWireloopStart = new Frame(Transformation.ofTranslation(0, 0, 150)
 				.compose(wireloopStart.getTransformationProvider().getTransformation()));
 		tool.moveAsync((BasicMotions.ptp(aboveWireloopStart).setJointVelocityRel(0.6).setBlendingCart(10)));
 		tool.move(BasicMotions.lin(wireloopStart).setCartVelocity(150));
 
-
 		ForceCondition cond = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.X, 5);
 
-		while (true) {
-			Frame currentPos = robot.getCurrentCartesianPosition(toolFrame, com.kuka.roboticsAPI.geometricModel.World.Current.getRootFrame());
+		boolean loopClosed = false;
+
+		// --- EXPLORATION LOOP ---
+		while (!loopClosed) {
+			Frame currentPos = robot.getCurrentCartesianPosition(toolFrame);
+
+			// --- RECORDING & LOOP DETECTION ---
+			if (recordedPath.isEmpty()) {
+				recordedPath.add(currentPos);
+				System.out.println("Start point recorded.");
+			} else {
+				Frame startFrame = recordedPath.get(0);
+				Frame lastFrame = recordedPath.get(recordedPath.size() - 1);
+
+				double distToStart = getDistance(currentPos, startFrame);
+				double distToLast = getDistance(currentPos, lastFrame);
+
+				// Nur speichern, wenn wir uns bewegt haben
+				if (distToLast > RECORD_DIST_THRESHOLD) {
+					// Prüfen ob wir wieder am Anfang sind (nach min. 50 Punkten)
+					if (recordedPath.size() > 50) {
+						System.out.println("50 points recorded! Distance to start: " + distToStart + "mm");
+						loopClosed = true;
+						break;
+					}
+					// Deviation for left right correction
+					double deviation = yDirection.value() *4*(-1);
+					Frame currentPosWithDeviation = new Frame(Transformation.ofTranslation(0, deviation,0)
+							.compose(currentPos.getTransformationProvider().getTransformation()));
+					recordedPath.add(currentPosWithDeviation);
+					System.out.println("Actual frames: " + currentPos + "Recorded frames: " + recordedPath.size());
+				}
+			}
+			// ----------------------------------
+			Frame currentPos2 =
+					robot.getCurrentCartesianPosition(
+							toolFrame,
+							World.Current.getRootFrame()
+					);
+
+			double alphaRad;
 			JointPosition currentJoints = robot.getCurrentJointPosition();
-			double alphaRad = currentJoints.get(6); // Joint 7
+			alphaRad = currentJoints.get(6); // Joint 7
 			double alphaDeg = Math.toDegrees(alphaRad);
-
-			TorqueSensorData torqueData = robot.getMeasuredTorque();
-			double j7Torque = torqueData.getTorqueValues()[6];
-
-			System.out.printf("[LOG] Pos: X=%.1f Y=%.1f Z=%.1f A=%.3f J7_pos=%.1f J7_torque=%.1f\n",
-					currentPos.getX(), currentPos.getY(), currentPos.getZ(), currentPos.getAlphaRad(), alphaDeg, j7Torque);
 
 			// T7 axis limit check (unwinding)
 			if (Math.abs(alphaDeg) >= unwindingThreshold) {
-				System.out.println("T7 axis limit reached (" + String.format("%.1f", alphaDeg) + " deg). Unwinding...");
+				System.out.println("Unwinding needed at " + String.format("%.1f", alphaDeg) + " deg...");
 
-				// go up 50 at the same position
 				tool.move(BasicMotions.linRel(0, 0, 50, robot.getRootFrame()).setCartVelocity(highCartVel));
-
-				// rotate 180 degrees in the direction of 0 degrees
+				recordedPath.add(currentPos);
 				double unwindRot = alphaRad > 0 ? -Math.PI : Math.PI;
-				tool.move(BasicMotions.linRel(0, 0, 0, 0, 0, unwindRot, toolFrame).setCartVelocity(highCartVel));
-
-				// go down again
+				tool.move(BasicMotions.linRel(0, 0, 0, unwindRot, 0, 0, toolFrame).setCartVelocity(highCartVel));
+				recordedPath.add(currentPos);
 				tool.move(BasicMotions.linRel(0, 0, -50, robot.getRootFrame()).setCartVelocity(highCartVel));
-
-				// account for 180 flip: invert movement and sensing logic
+				recordedPath.add(currentPos);
 				xDirection.invert();
-				System.out.println("Unwinding complete. Continuing with xDirection=" + xDirection);
 				continue;
 			}
 
+			// Tastbewegung
 			mc = tool.move(
-					BasicMotions.linRel(xDirection.value() * 6.0, 0, 0, refFrame)
+					BasicMotions.linRel(xDirection.value() * 7.0, 0, 0, refFrame)
 							.setCartVelocity(lowCartVel)
 							.setMode(cicm)
 							.breakWhen(cond)
 			);
 
 			if (mc.hasFired(cond)) {
-
 				// automatic direction
 				force = robot.getExternalForceTorque(toolFrame).getForce();
-				System.out.printf("Collision detected! Force: [%.1f; %.1f; %.1f]\n", force.getX(), force.getY(), force.getZ());
 
-				// Use xDirection to correctly interpret force signs after a 180 flip
+				// Einfache Logik basierend auf Y-Kraft
 				if (force.getY() * xDirection.value() < 0) {
-					System.out.println("Hit on RIGHT side -> Turning RIGHT (Negative yDirection)");
 					yDirection.setNegative();
 				} else if (force.getY() * xDirection.value() > 0) {
-					System.out.println("Hit on LEFT side -> Turning LEFT (Positive yDirection)");
 					yDirection.setPositive();
-				} else {
-					// Direct hit on back, try to turn in last used direction or default
-					System.out.println("Hit on BACK side -> Continuing turn in current direction: " + yDirection);
 				}
 
-				// back off dude!
-				tool.move(
-						BasicMotions.linRel(-xDirection.value() * backOff, 0, 0, refFrame)
-								.setCartVelocity(lowCartVel)
-								.setMode(cicm)
-				);
+				// back off
+				tool.move(BasicMotions.linRel(-xDirection.value() * backOff, 0, 0, refFrame)
+						.setCartVelocity(lowCartVel).setMode(cicm));
 
-				if (yDirection.value() < 0) {
-					// rotate TCP around Z
-					tool.move(
-							BasicMotions.linRel(0, 0, 0, yDirection.value() * yawStep, 0, 0, toolFrame)
-									.setCartVelocity(lowCartVel)
-									.setMode(cicm)
-
-					);
-				}
-
-				if (yDirection.value() > 0) {
-					// rotate TCP around Z
-					tool.move(
-							BasicMotions.linRel(0, 0, 0, yDirection.value() * yawStep, 0, 0, toolFrame)
-									.setCartVelocity(lowCartVel)
-									.setMode(cicm)
-
-					);
-				}
-//
-//					// try forward again
-//					IMotionContainer tryMove = tool.move(
-//							BasicMotions.linRel(xDirection.value() * forwardStep, 0, 0, refFrame)
-//									.setCartVelocity(lowCartVel)
-//									.setMode(cicm)
-//									.breakWhen(cond)
-//					);
-//
-//					// if no collision
-//					if (!tryMove.hasFired(cond)) {
-//						break;
-//					}
-//
-//					// if still collision: back off and remain in rotation loop
-//					tool.move(
-//							BasicMotions.linRel(-xDirection.value() * backOff, 0, 0, refFrame)
-//									.setCartVelocity(lowCartVel)
-//									.setMode(cicm)
+				// rotate TCP
+				tool.move(BasicMotions.linRel(0, 0, 0, yDirection.value() * yawStep, 0, 0, toolFrame)
+						.setCartVelocity(lowCartVel).setMode(cicm));
 			}
 		}
+
+		// --- REPLAY PHASE ---
+		saveAndReplayPath();
+	}
+
+	private void saveAndReplayPath() {
+		System.out.println("Exploration finished. Recorded " + recordedPath.size() + " frames.");
+
+		if (recordedPath.size() < 2) {
+			System.out.println("Not enough frames to replay.");
+			return;
+		}
+
+		// Optional: Pfad auf Festplatte speichern (wenn DataHandler erweitert wurde)
+		// DataHandler.savePath("RecordedLoop", recordedPath);
+
+		System.out.println("Moving to start of recorded path...");
+
+		moveUp();
+		// Zum ersten Punkt bewegen (sicher ist sicher: etwas anheben beim Anflug)
+		Frame startFrame = recordedPath.get(0).copy();
+		Frame approachFrame = new Frame(Transformation.ofTranslation(0, 0, 50)
+				.compose(startFrame.getTransformationProvider().getTransformation()));
+		tool.moveAsync((BasicMotions.ptp(approachFrame).setJointVelocityRel(0.6).setBlendingCart(10)));
+		tool.move(BasicMotions.lin(approachFrame).setCartVelocity(150));
+
+		tool.move(BasicMotions.lin(startFrame).setCartVelocity(100));
+
+		System.out.println("Replaying path using MotionBatch (SPL)...");
+
+		// Create list for motion batch
+		List<RobotMotion<?>> motionList = new ArrayList<>();
+
+		// Put SPL movement to the motion batch
+		for (int i = 1; i < recordedPath.size(); i++) {
+			// BasicMotions.spl is a SPL "segment"
+			SPL splSegment = BasicMotions.spl(recordedPath.get(i));
+			motionList.add(splSegment);
+		}
+
+		// we make array from list
+		RobotMotion<?>[] motionArray = motionList.toArray(new RobotMotion<?>[0]);
+
+		// Create motion batch form aray
+		MotionBatch batch = new MotionBatch(motionArray);
+
+		// 25% maximum vel
+		batch.setJointVelocityRel(0.25); // Schneller als beim Tasten
+
+		// MOVE IT BABY
+		tool.move(batch);
+
+//		/// ////////
+//		// T7 axis limit check (unwinding)
+//		if (Math.abs(alphaDeg) >= unwindingThreshold) {
+//			System.out.println("Unwinding needed at " + String.format("%.1f", alphaDeg) + " deg...");
+//
+//			tool.move(BasicMotions.linRel(0, 0, 50, robot.getRootFrame()).setCartVelocity(highCartVel));
+//
+//			double unwindRot = alphaRad > 0 ? -Math.PI : Math.PI;
+//			tool.move(BasicMotions.linRel(0, 0, 0, unwindRot, 0, 0, toolFrame).setCartVelocity(highCartVel));
+//
+//			tool.move(BasicMotions.linRel(0, 0, -50, robot.getRootFrame()).setCartVelocity(highCartVel));
+//
+//			xDirection.invert();
+//			continue;
+//		}
+//		/// //////
+
+		System.out.println("Replay finished!");
+	}
+
+	private double getDistance(Frame f1, Frame f2) {
+		double dx = f1.getX() - f2.getX();
+		double dy = f1.getY() - f2.getY();
+		double dz = f1.getZ() - f2.getZ();
+		return Math.sqrt(dx*dx + dy*dy + dz*dz);
 	}
 }

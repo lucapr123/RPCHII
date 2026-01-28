@@ -152,7 +152,7 @@ public class SunriseConnector {
         return getInstance().robot.getCurrentCartesianPosition(getInstance().tool.getDefaultMotionFrame());
     }
 
-    public static boolean SIMULATION = true;
+    public static boolean SIMULATION = false;
 
     private SunriseConnector(RoboticsAPIApplication app) {
         this.app = app;
