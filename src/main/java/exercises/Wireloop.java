@@ -164,6 +164,7 @@ public class Wireloop extends RoboticsAPIApplication {
 		tool.move(BasicMotions.lin(wireloopStart).setCartVelocity(150));
 
 		ForceCondition cond = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.Y, 5);
+		ForceCondition condX = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.X, 15);
 
 
 		boolean loopClosed = false;
@@ -237,64 +238,113 @@ public class Wireloop extends RoboticsAPIApplication {
 
 			i += 1;
 
-			//if (i>4) {
-				// TODO
-				// world frame
-				// move y right until collision & save yright
-				// move y left until collision & save yleft
-				// go to ymiddle=(yright+yleft)/2
-				// Only center if enough steps passed AND we didn't just hit a wall
-				if (i > 4 && !mc.hasFired(cond)) {
-					System.out.println("--- Starting Centering Routine ---");
+			if(mc.hasFired(condX)) {
+				// back off a bit more then the movement to the edge
+				tool.move(BasicMotions.linRel((-1)*xDirection.value() * 20, 0, 0, refFrame)
+						.setCartVelocity(lowCartVel)
+						.setMode(cicm)
+						.breakWhen(cond)
+				);
+				// now we can do centering like the other one
+				System.out.println("--- Starting Centering Routine before edge fails---");
 
-					// 2. Probe RIGHT (+Y in Tool Frame)
-					// We move up to 100mm. If we hit the wall, we stop.
-					IMotionContainer probeRight = tool.move(BasicMotions.linRel(0, 70, 0, toolFrame)
-							.setCartVelocity(40) // Move slow!
-							.setMode(cicm)
-							.breakWhen(cond));
+				// 2. Probe RIGHT (+Y in Tool Frame)
+				// We move up to 100mm. If we hit the wall, we stop.
+				tool.move(BasicMotions.linRel(0, 70, 0, toolFrame)
+						.setCartVelocity(40) // Move slow!
+						.setMode(cicm)
+						.breakWhen(cond));
 
-					// Save Right Wall Position (Use World Frame for calculation)
-					Frame rightWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
+				// Save Right Wall Position (Use World Frame for calculation)
+				Frame rightWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
 
-					// Back off slightly (detach from right wall)
-					tool.move(BasicMotions.linRel(0, -5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
+				// Back off slightly (detach from right wall)
+				tool.move(BasicMotions.linRel(0, -5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
 
-					// 3. Probe LEFT (-Y in Tool Frame)
-					// Move back past center to the left side (distance needs to be large enough to cross the gap)
-					IMotionContainer probeLeft = tool.move(BasicMotions.linRel(0, -70, 0, toolFrame)
-							.setCartVelocity(40)
-							.setMode(cicm)
-							.breakWhen(cond));
+				// 3. Probe LEFT (-Y in Tool Frame)
+				// Move back past center to the left side (distance needs to be large enough to cross the gap)
+				tool.move(BasicMotions.linRel(0, -70, 0, toolFrame)
+						.setCartVelocity(40)
+						.setMode(cicm)
+						.breakWhen(cond));
 
-					// Save Left Wall Position
-					Frame leftWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
+				// Save Left Wall Position
+				Frame leftWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
 
-					// Back off slightly (detach from left wall)
-					tool.move(BasicMotions.linRel(0, 5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
+				// Back off slightly (detach from left wall)
+				tool.move(BasicMotions.linRel(0, 5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
 
-					// 4. Calculate Midpoint
-					// We take the rotation from one of the frames (doesn't matter which, they are similar)
-					Frame centerFrame = rightWall.copy();
+				// 4. Calculate Midpoint
+				// We take the rotation from one of the frames (doesn't matter which, they are similar)
+				Frame centerFrame = rightWall.copy();
 
-					// Calculate geometric center
-					centerFrame.setX((rightWall.getX() + leftWall.getX()) / 2.0);
-					centerFrame.setY((rightWall.getY() + leftWall.getY()) / 2.0);
-					centerFrame.setZ((rightWall.getZ() + leftWall.getZ()) / 2.0);
+				// Calculate geometric center
+				centerFrame.setX((rightWall.getX() + leftWall.getX()) / 2.0);
+				centerFrame.setY((rightWall.getY() + leftWall.getY()) / 2.0);
+				centerFrame.setZ((rightWall.getZ() + leftWall.getZ()) / 2.0);
 
-					System.out.println("Gap Width: " + getDistance(rightWall, leftWall) + "mm");
+				System.out.println("Gap Width: " + getDistance(rightWall, leftWall) + "mm");
 
-					// 5. Move to Center
-					// We use LIN to stay straight
-					tool.move(BasicMotions.lin(centerFrame).setCartVelocity(100).setMode(cicm));
+				// 5. Move to Center
+				// We use LIN to stay straight
+				tool.move(BasicMotions.lin(centerFrame).setCartVelocity(100).setMode(cicm));
 
-					// Reset counter
-					i = 0;
-					System.out.println("--- Centering Finished ---");
-					recordedPath.add(robot.getCurrentCartesianPosition(toolFrame));
-				}
+				// Reset counter
+				i = 0;
+				System.out.println("--- Centering Finished ---");
+				recordedPath.add(robot.getCurrentCartesianPosition(toolFrame));
+			}
 
-				// TODO BReak condition for x, back of and sense middle point
+
+			if (i > 3 && !mc.hasFired(cond)) {
+				System.out.println("--- Starting Centering Routine ---");
+
+				// 2. Probe RIGHT (+Y in Tool Frame)
+				// We move up to 100mm. If we hit the wall, we stop.
+				IMotionContainer probeRight = tool.move(BasicMotions.linRel(0, 70, 0, toolFrame)
+						.setCartVelocity(40) // Move slow!
+						.setMode(cicm)
+						.breakWhen(cond));
+
+				// Save Right Wall Position (Use World Frame for calculation)
+				Frame rightWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
+
+				// Back off slightly (detach from right wall)
+				tool.move(BasicMotions.linRel(0, -5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
+
+				// 3. Probe LEFT (-Y in Tool Frame)
+				// Move back past center to the left side (distance needs to be large enough to cross the gap)
+				IMotionContainer probeLeft = tool.move(BasicMotions.linRel(0, -70, 0, toolFrame)
+						.setCartVelocity(40)
+						.setMode(cicm)
+						.breakWhen(cond));
+
+				// Save Left Wall Position
+				Frame leftWall = robot.getCurrentCartesianPosition(toolFrame, World.Current.getRootFrame());
+
+				// Back off slightly (detach from left wall)
+				tool.move(BasicMotions.linRel(0, 5, 0, toolFrame).setCartVelocity(50).setMode(cicm));
+
+				// 4. Calculate Midpoint
+				// We take the rotation from one of the frames (doesn't matter which, they are similar)
+				Frame centerFrame = rightWall.copy();
+
+				// Calculate geometric center
+				centerFrame.setX((rightWall.getX() + leftWall.getX()) / 2.0);
+				centerFrame.setY((rightWall.getY() + leftWall.getY()) / 2.0);
+				centerFrame.setZ((rightWall.getZ() + leftWall.getZ()) / 2.0);
+
+				System.out.println("Gap Width: " + getDistance(rightWall, leftWall) + "mm");
+
+				// 5. Move to Center
+				// We use LIN to stay straight
+				tool.move(BasicMotions.lin(centerFrame).setCartVelocity(100).setMode(cicm));
+
+				// Reset counter
+				i = 0;
+				System.out.println("--- Centering Finished ---");
+				recordedPath.add(robot.getCurrentCartesianPosition(toolFrame));
+			}
 
 			if (mc.hasFired(cond)) {
 				// automatic direction
