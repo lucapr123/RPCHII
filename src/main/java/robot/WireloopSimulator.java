@@ -12,7 +12,7 @@ import com.kuka.roboticsAPI.motionModel.IMotionContainer;
 import com.kuka.roboticsAPI.motionModel.IMotionWithDestinationFrame;
 import com.kuka.roboticsAPI.motionModel.LIN;
 import com.kuka.roboticsAPI.motionModel.RelativeLIN;
-// Imports für MotionBatch
+// Imports for MotionBatch
 import com.kuka.roboticsAPI.motionModel.MotionBatch;
 import com.kuka.roboticsAPI.motionModel.RobotMotion;
 // ------------------------------------
@@ -38,8 +38,9 @@ public class WireloopSimulator {
     private final double START_Y = -132.0;
 
     // --- SCALING FACTORS ---
-    private final double envScale = 2.5; // Environment scaling (250%)
-    private final double forkScale = 1.8; // Fork scaling (80% bigger)
+    private final double envScale = 2.5;        // Environment scaling (250%)
+    private final double forkWidthScale = 2.5;  // Fork Wider
+    private final double forkLengthScale = 0.5; // Fork Shorter
     // -----------------------
 
     private final List<Frame> safeFrames = new CopyOnWriteArrayList<>();
@@ -267,14 +268,14 @@ public class WireloopSimulator {
                     t.getX(), t.getY(), t.getZ(),
                     t.getAlphaRad(), t.getBetaRad(), t.getGammaRad());
         }
-        // Handling für MotionBatch
+        // Handling for MotionBatch
         else if (motion instanceof MotionBatch) {
             MotionBatch mb = (MotionBatch) motion;
-            // Wir iterieren durch alle Bewegungen im Batch und führen sie rekursiv aus
+            // Iterate through all motions in the batch and execute them recursively
             for (RobotMotion<?> subMotion : mb.getMotions()) {
                 executeMotion(subMotion, breakCondition);
             }
-            // Da die Bewegungen nun ausgeführt sind, geben wir direkt zurück
+            // Return directly since motions are executed
             return new SimulatedMotionContainer(false, breakCondition);
         }
 
@@ -314,16 +315,18 @@ public class WireloopSimulator {
     }
 
     private boolean checkCollision(Frame frame, ICondition cond) {
-        // Updated Collision detection for scaled fork.
-        // We iterate along the tines to ensure no gaps in detection.
-        // Left tine (Y = +5 * fs)
-        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
-            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, 5 * forkScale, 0));
+        // Updated Collision detection for split scaled fork.
+        // We iterate with finer steps (1.0) because the fork is shorter.
+
+        // Left tine (Y = +5 * WidthScale)
+        // X goes from +10*L to -20*L
+        for (double x = 10 * forkLengthScale; x >= -20 * forkLengthScale; x -= 1.0) {
+            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, 5 * forkWidthScale, 0));
             if (isNearWire(worldPt)) return true;
         }
-        // Right tine (Y = -5 * fs)
-        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
-            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, -5 * forkScale, 0));
+        // Right tine (Y = -5 * WidthScale)
+        for (double x = 10 * forkLengthScale; x >= -20 * forkLengthScale; x -= 1.0) {
+            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, -5 * forkWidthScale, 0));
             if (isNearWire(worldPt)) return true;
         }
         return false;
@@ -344,10 +347,11 @@ public class WireloopSimulator {
         double fx = 0, fy = 0, fz = 0;
         boolean hit = false;
 
-        // Check for collisions along the tines (pointing in -X)
-        // Scaled Loop for Left tine
-        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
-            Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, 5 * forkScale, 0));
+        // Check for collisions along the tines
+
+        // Left tine
+        for (double x = 10 * forkLengthScale; x >= -20 * forkLengthScale; x -= 1.0) {
+            Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, 5 * forkWidthScale, 0));
             if (isNearWire(worldPt)) {
                 fx = 8;
                 fy = 10;
@@ -357,9 +361,9 @@ public class WireloopSimulator {
         }
 
         if (!hit) {
-            // Scaled Loop for Right tine
-            for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
-                Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, -5 * forkScale, 0));
+            // Right tine
+            for (double x = 10 * forkLengthScale; x >= -20 * forkLengthScale; x -= 1.0) {
+                Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, -5 * forkWidthScale, 0));
                 if (isNearWire(worldPt)) {
                     fx = 8;
                     fy = -10;
@@ -422,14 +426,16 @@ public class WireloopSimulator {
                 }
 
                 private void drawFork(Graphics2D g2, Frame f) {
-                    // Scaled Fork Geometry
-                    double fs = forkScale;
+                    // Scaled Fork Geometry using Split Scales
+                    double fw = forkWidthScale;
+                    double fl = forkLengthScale;
+
                     double[][] segments = {
-                            {10*fs, -5*fs, 10*fs, 5*fs},
-                            {10*fs, 5*fs, -20*fs, 5*fs},
-                            {10*fs, -5*fs, -20*fs, -5*fs},
-                            {-20*fs, 5*fs, -15*fs, 3*fs},
-                            {-20*fs, -5*fs, -15*fs, -3*fs}
+                            {10*fl, -5*fw, 10*fl, 5*fw},
+                            {10*fl, 5*fw, -20*fl, 5*fw},
+                            {10*fl, -5*fw, -20*fl, -5*fw},
+                            {-20*fl, 5*fw, -15*fl, 3*fw},
+                            {-20*fl, -5*fw, -15*fl, -3*fw}
                     };
                     for (double[] s : segments) {
                         Frame p1 = f.copy().transform(Transformation.ofTranslation(s[0], s[1], 0));

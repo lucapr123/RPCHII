@@ -3,6 +3,7 @@ package exercises;
 import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
 import com.kuka.roboticsAPI.conditionModel.ForceCondition;
+import com.kuka.roboticsAPI.conditionModel.ICondition;
 import com.kuka.roboticsAPI.deviceModel.JointPosition;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.*;
@@ -90,6 +91,8 @@ public class Task_08_Wireloop_Reorganized extends RoboticsAPIApplication {
         ForceCondition cond = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.Y, 5);
         ForceCondition condX = ForceCondition.createNormalForceCondition(toolFrame, CoordinateAxis.X, 15);
 
+        ICondition stopCond = cond.or(condX);
+
         boolean loopClosed = false;
 
         System.out.println("--- Starting Exploration Loop ---");
@@ -105,6 +108,7 @@ public class Task_08_Wireloop_Reorganized extends RoboticsAPIApplication {
             checkUnwinding();
 
             // 3. Move Forward (Tactile)
+            System.out.println("MOVER");
             IMotionContainer mc = tool.move(
                     BasicMotions.linRel(xDirection.value() * forwardStep, 0, 0, toolFrame)
                             .setCartVelocity(lowCartVel)
@@ -116,7 +120,8 @@ public class Task_08_Wireloop_Reorganized extends RoboticsAPIApplication {
 
             // 4. Back Off Routine if there is straight collision
             if (mc.hasFired(condX)) {
-                tool.move(BasicMotions.linRel((-1)*xDirection.value() * 20, 0, 0, toolFrame)
+                System.out.println("Now Back Off Rotine");
+                tool.move(BasicMotions.linRel(  (-1)*xDirection.value() * 20, 0, 0, toolFrame)
                         .setCartVelocity(lowCartVel)
                         .setMode(cicm)
                         .breakWhen(cond)
@@ -125,13 +130,15 @@ public class Task_08_Wireloop_Reorganized extends RoboticsAPIApplication {
             }
 
             // 5. Centering Routine (Every 5 steps, if no collision)
-            if (i > 4 && !mc.hasFired(cond)) {
+            if (i > 20 && !mc.hasFired(cond)) {
                 performCenteringRoutine();
             }
 
             // 6. Collision Reaction
             if (mc.hasFired(cond)) {
+                System.out.println("Handler");
                 handleCollision();
+                //TODO if there was collision maybe remove last recording?
             }
         }
 
