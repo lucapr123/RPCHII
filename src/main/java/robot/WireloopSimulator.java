@@ -12,7 +12,7 @@ import com.kuka.roboticsAPI.motionModel.IMotionContainer;
 import com.kuka.roboticsAPI.motionModel.IMotionWithDestinationFrame;
 import com.kuka.roboticsAPI.motionModel.LIN;
 import com.kuka.roboticsAPI.motionModel.RelativeLIN;
-// --- NEU: Imports für MotionBatch ---
+// Imports für MotionBatch
 import com.kuka.roboticsAPI.motionModel.MotionBatch;
 import com.kuka.roboticsAPI.motionModel.RobotMotion;
 // ------------------------------------
@@ -37,8 +37,12 @@ public class WireloopSimulator {
 
     private final double START_Y = -132.0;
 
+    // --- SCALING FACTORS ---
+    private final double envScale = 2.5; // Environment scaling (250%)
+    private final double forkScale = 1.8; // Fork scaling (80% bigger)
+    // -----------------------
+
     private final List<Frame> safeFrames = new CopyOnWriteArrayList<>();
-    private long lastRecordTime = 0;
 
     private WireloopSimulator() {
         createLoopParcours();
@@ -71,12 +75,12 @@ public class WireloopSimulator {
         double heading = 0.0; // start facing +X
         wireLines.clear();
 
-        final double R_BIG = 80.0;
-        final double R_SMALL = 50.0;
+        final double R_BIG = 80.0 * envScale;
+        final double R_SMALL = 50.0 * envScale;
         final int ARC_STEPS = 40;
 
         // 1) Straight
-        double[] p = addLineHeading(x, y, heading, 100);
+        double[] p = addLineHeading(x, y, heading, 100 * envScale);
         x = p[0]; y = p[1];
 
         // 2) Left 180° arc
@@ -85,7 +89,7 @@ public class WireloopSimulator {
         heading += Math.PI;
 
         // 3) Straight (tangent to arc!)
-        p = addLineHeading(x, y, heading, 400);
+        p = addLineHeading(x, y, heading, 400 * envScale);
         x = p[0]; y = p[1];
 
         // 4) Left 90° arc downward
@@ -98,7 +102,7 @@ public class WireloopSimulator {
         x = p[0]; y = p[1];
         heading += Math.PI / 2;
 
-        p = addLineHeading(x, y, heading, 40);
+        p = addLineHeading(x, y, heading, 40 * envScale);
         x = p[0]; y = p[1];
 
         p = addArc(x, y, R_SMALL, heading + Math.PI / 2, -Math.PI / 2, ARC_STEPS / 2);
@@ -106,7 +110,7 @@ public class WireloopSimulator {
         heading -= Math.PI / 2;
 
         // 6)  straight
-        p = addLineHeading(x, y, heading, 100);
+        p = addLineHeading(x, y, heading, 100 * envScale);
         x = p[0]; y = p[1];
 
         // 7) Left 180° arc
@@ -115,7 +119,7 @@ public class WireloopSimulator {
         heading += Math.PI;
 
         // 8) Final straight
-        p = addLineHeading(x, y, heading, 39);
+        p = addLineHeading(x, y, heading, 39 * envScale);
         x = p[0]; y = p[1];
 
         // 9) Right 90° arc downward
@@ -263,7 +267,7 @@ public class WireloopSimulator {
                     t.getX(), t.getY(), t.getZ(),
                     t.getAlphaRad(), t.getBetaRad(), t.getGammaRad());
         }
-        // --- NEU: Handling für MotionBatch ---
+        // Handling für MotionBatch
         else if (motion instanceof MotionBatch) {
             MotionBatch mb = (MotionBatch) motion;
             // Wir iterieren durch alle Bewegungen im Batch und führen sie rekursiv aus
@@ -273,7 +277,6 @@ public class WireloopSimulator {
             // Da die Bewegungen nun ausgeführt sind, geben wir direkt zurück
             return new SimulatedMotionContainer(false, breakCondition);
         }
-        // -------------------------------------
 
         // Simulate movement step by step to check for collisions
         int steps = 20;
@@ -311,19 +314,17 @@ public class WireloopSimulator {
     }
 
     private boolean checkCollision(Frame frame, ICondition cond) {
-        // Fork points in Tool Frame.
-        // We check a range around the TCP (0,0,0).
-        // Tines extend from +10 down to -20 in Tool X.
-        double[][] forkPoints = {
-                {10, 5}, {0, 5}, {-10, 5}, {-20, 5}, // Left Tine
-                {10, -5}, {0, -5}, {-10, -5}, {-20, -5} // Right Tine
-        };
-
-        for (double[] pt : forkPoints) {
-            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(pt[0], pt[1], 0));
-            if (isNearWire(worldPt)) {
-                return true;
-            }
+        // Updated Collision detection for scaled fork.
+        // We iterate along the tines to ensure no gaps in detection.
+        // Left tine (Y = +5 * fs)
+        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
+            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, 5 * forkScale, 0));
+            if (isNearWire(worldPt)) return true;
+        }
+        // Right tine (Y = -5 * fs)
+        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
+            Frame worldPt = frame.copy().transform(Transformation.ofTranslation(x, -5 * forkScale, 0));
+            if (isNearWire(worldPt)) return true;
         }
         return false;
     }
@@ -344,24 +345,24 @@ public class WireloopSimulator {
         boolean hit = false;
 
         // Check for collisions along the tines (pointing in -X)
-        // Left tine (Y=5 in Tool frame) from 10 to -20
-        for (double x = 10; x >= -20; x -= 5) {
-            Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, 5, 0));
+        // Scaled Loop for Left tine
+        for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
+            Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, 5 * forkScale, 0));
             if (isNearWire(worldPt)) {
-                fx = 8; // Force in X to trigger break condition on X axis
-                fy = 10; // Inverted mapping to compensate for inverted rotation logic in Task_08
+                fx = 8;
+                fy = 10;
                 hit = true;
                 break;
             }
         }
 
         if (!hit) {
-            // Right tine (Y=-5 in Tool frame)
-            for (double x = 10; x >= -20; x -= 5) {
-                Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, -5, 0));
+            // Scaled Loop for Right tine
+            for (double x = 10 * forkScale; x >= -20 * forkScale; x -= 5) {
+                Frame worldPt = f.copy().transform(Transformation.ofTranslation(x, -5 * forkScale, 0));
                 if (isNearWire(worldPt)) {
-                    fx = 8; // Force in X to trigger break condition on X axis
-                    fy = -10; // Inverted mapping
+                    fx = 8;
+                    fy = -10;
                     hit = true;
                     break;
                 }
@@ -388,24 +389,20 @@ public class WireloopSimulator {
                     Graphics2D g2 = (Graphics2D) g;
                     g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-//                  // View: following TCP
-//                     g2.translate(getWidth() / 2.0, getHeight() / 2.0);
-//                    g2.scale(1.4, -1.4);
-//                    g2.translate(-currentFrame.getX(), -currentFrame.getY());
-
                     // View: static parcours
                     g2.translate(getWidth() / 2.0, getHeight() / 2.0);
-                    g2.scale(1.15, -1.15);
+                    // Adjusted Zoom to fit 250% environment
+                    g2.scale(0.45, -0.45);
                     g2.translate(-520, 150);
 
-                    // Draw wire (Dark gray curve)
+                    // Draw wire
                     g2.setColor(Color.DARK_GRAY);
                     g2.setStroke(new BasicStroke(3, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
                     for (Line2D.Double line : wireLines) {
                         g2.draw(line);
                     }
 
-                    // Draw history (Light gray dotted path)
+                    // Draw history
                     g2.setColor(new Color(150, 150, 150));
                     float[] dash = {2f, 2f};
                     g2.setStroke(new BasicStroke(1, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10.0f, dash, 0.0f));
@@ -415,7 +412,7 @@ public class WireloopSimulator {
                         prev = p;
                     }
 
-                    // Reset stroke for fork
+                    // Reset stroke
                     g2.setStroke(new BasicStroke(1.5f));
 
                     // Draw Fork
@@ -425,19 +422,20 @@ public class WireloopSimulator {
                 }
 
                 private void drawFork(Graphics2D g2, Frame f) {
+                    // Scaled Fork Geometry
+                    double fs = forkScale;
                     double[][] segments = {
-                            {10, -5, 10, 5}, // Connect back fully
-                            {10, 5, -20, 5}, // Short Left Tine (20mm sensing)
-                            {10, -5, -20, -5}, // Short Right Tine
-                            {-20, 5, -15, 3}, // Tip accent 1
-                            {-20, -5, -15, -3} // Tip accent 2
+                            {10*fs, -5*fs, 10*fs, 5*fs},
+                            {10*fs, 5*fs, -20*fs, 5*fs},
+                            {10*fs, -5*fs, -20*fs, -5*fs},
+                            {-20*fs, 5*fs, -15*fs, 3*fs},
+                            {-20*fs, -5*fs, -15*fs, -3*fs}
                     };
                     for (double[] s : segments) {
                         Frame p1 = f.copy().transform(Transformation.ofTranslation(s[0], s[1], 0));
                         Frame p2 = f.copy().transform(Transformation.ofTranslation(s[2], s[3], 0));
                         g2.draw(new Line2D.Double(p1.getX(), p1.getY(), p2.getX(), p2.getY()));
                     }
-                    // Small dot at TCP
                     g2.fillOval(-1, -1, 2, 2);
                 }
             });

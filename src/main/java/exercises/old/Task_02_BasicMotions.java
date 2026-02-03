@@ -1,6 +1,4 @@
-package exercises;
-
-import java.util.Vector;
+package exercises.old;
 
 import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
@@ -9,8 +7,6 @@ import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.Frame;
 import com.kuka.roboticsAPI.geometricModel.Tool;
 import com.kuka.roboticsAPI.motionModel.BasicMotions;
-import com.kuka.roboticsAPI.motionModel.MotionBatch;
-import com.kuka.roboticsAPI.motionModel.RobotMotion;
 
 import robot.ExecutionController;
 import robot.SunriseConnector;

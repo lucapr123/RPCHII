@@ -1,6 +1,5 @@
-package exercises;
+package exercises.old;
 
-import com.kuka.roboticsAPI.geometricModel.ObjectFrame;
 import robot.SunriseConnector;
 import utility.SingleInstanceChecker;
 
@@ -11,7 +10,6 @@ import com.kuka.roboticsAPI.deviceModel.JointPosition;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.Tool;
 import com.kuka.roboticsAPI.motionModel.BasicMotions;
-import com.kuka.roboticsAPI.geometricModel.math.Vector;
 
 public class Task_07_SingularPositions extends RoboticsAPIApplication {
 	

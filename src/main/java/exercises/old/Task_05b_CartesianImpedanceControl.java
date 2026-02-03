@@ -1,4 +1,4 @@
-package exercises;
+package exercises.old;
 
 import static com.kuka.roboticsAPI.motionModel.BasicMotions.ptp;
 
@@ -8,7 +8,6 @@ import robot.SunriseConnector;
 import utility.SingleInstanceChecker;
 
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
-import com.kuka.roboticsAPI.deviceModel.JointPosition;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.CartDOF;
 import com.kuka.roboticsAPI.geometricModel.Frame;

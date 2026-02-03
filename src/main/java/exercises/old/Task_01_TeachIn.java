@@ -1,4 +1,4 @@
-package exercises;
+package exercises.old;
 
 import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;

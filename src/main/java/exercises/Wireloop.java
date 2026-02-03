@@ -1,3 +1,7 @@
+// TODO
+// If there is recentering then delete last 4 recordings so that just this one is there
+
+
 package exercises;
 
 import com.kuka.roboticsAPI.conditionModel.ForceCondition;
@@ -250,7 +254,7 @@ public class Wireloop extends RoboticsAPIApplication {
 
 				// 2. Probe RIGHT (+Y in Tool Frame)
 				// We move up to 100mm. If we hit the wall, we stop.
-				tool.move(BasicMotions.linRel(0, 70, 0, toolFrame)
+				tool.move(BasicMotions.linRel(0, 50, 0, toolFrame)
 						.setCartVelocity(40) // Move slow!
 						.setMode(cicm)
 						.breakWhen(cond));
@@ -263,7 +267,7 @@ public class Wireloop extends RoboticsAPIApplication {
 
 				// 3. Probe LEFT (-Y in Tool Frame)
 				// Move back past center to the left side (distance needs to be large enough to cross the gap)
-				tool.move(BasicMotions.linRel(0, -70, 0, toolFrame)
+				tool.move(BasicMotions.linRel(0, -100, 0, toolFrame)
 						.setCartVelocity(40)
 						.setMode(cicm)
 						.breakWhen(cond));
@@ -296,12 +300,12 @@ public class Wireloop extends RoboticsAPIApplication {
 			}
 
 
-			if (i > 3 && !mc.hasFired(cond)) {
+			if (i > 20 && !mc.hasFired(cond)) {
 				System.out.println("--- Starting Centering Routine ---");
 
 				// 2. Probe RIGHT (+Y in Tool Frame)
 				// We move up to 100mm. If we hit the wall, we stop.
-				IMotionContainer probeRight = tool.move(BasicMotions.linRel(0, 70, 0, toolFrame)
+				IMotionContainer probeRight = tool.move(BasicMotions.linRel(0, 50, 0, toolFrame)
 						.setCartVelocity(40) // Move slow!
 						.setMode(cicm)
 						.breakWhen(cond));
@@ -314,7 +318,7 @@ public class Wireloop extends RoboticsAPIApplication {
 
 				// 3. Probe LEFT (-Y in Tool Frame)
 				// Move back past center to the left side (distance needs to be large enough to cross the gap)
-				IMotionContainer probeLeft = tool.move(BasicMotions.linRel(0, -70, 0, toolFrame)
+				IMotionContainer probeLeft = tool.move(BasicMotions.linRel(0, -100, 0, toolFrame)
 						.setCartVelocity(40)
 						.setMode(cicm)
 						.breakWhen(cond));

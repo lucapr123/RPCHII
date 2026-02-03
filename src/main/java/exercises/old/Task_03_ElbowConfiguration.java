@@ -1,4 +1,4 @@
-package exercises;
+package exercises.old;
 
 import robot.ExecutionController;
 import robot.SunriseConnector;
@@ -8,7 +8,6 @@ import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.Tool;
-import com.kuka.roboticsAPI.motionModel.BasicMotions;
 
 public class Task_03_ElbowConfiguration extends RoboticsAPIApplication {
 	

@@ -1,16 +1,13 @@
-package exercises;
+package exercises.old;
 
 import robot.ExecutionController;
 import robot.SunriseConnector;
-import utility.FileLogger;
 import utility.SingleInstanceChecker;
-import utility.FileLogger.Fields;
 
 import com.kuka.roboticsAPI.RoboticsAPIContext;
 import com.kuka.roboticsAPI.applicationModel.RoboticsAPIApplication;
 import com.kuka.roboticsAPI.deviceModel.LBR;
 import com.kuka.roboticsAPI.geometricModel.Tool;
-import com.kuka.roboticsAPI.motionModel.BasicMotions;
 
 public class Task_04_JointAndTaskSpace extends RoboticsAPIApplication {
 	

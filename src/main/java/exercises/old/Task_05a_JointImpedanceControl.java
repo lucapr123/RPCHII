@@ -1,4 +1,4 @@
-package exercises;
+package exercises.old;
 
 import static com.kuka.roboticsAPI.motionModel.BasicMotions.ptp;
 
