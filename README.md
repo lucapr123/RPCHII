@@ -1,6 +1,6 @@
-# LBR iiwa 7 autonomously handles wire loop parcours by using controllers, and some hardcoded logic, and some simulation.
+## LBR iiwa 7 autonomously handles wire loop parcours by using controllers, and some hardcoded logic, and some simulation.
 
-## Static IP Setting
+### Static IP Setting
 
 Set up a __static ip__ on the network interface connected to the robot. The settings are:
 - Subnetmask: `255.255.255.0`
