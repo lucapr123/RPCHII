@@ -1,4 +1,4 @@
-# Ahmed Ceci Luca
+# LBR iiwa 7 autonomously handles wire loop parcours by using controllers, and some hardcoded logic, and some simulation.
 
 ## Static IP Setting
 
